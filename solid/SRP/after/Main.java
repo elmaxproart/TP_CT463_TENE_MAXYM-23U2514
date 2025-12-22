@@ -1,17 +1,26 @@
-package SRP.before;
+package SRP.after;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        BookSRP book = new BookSRP(
+                "Le Petit Prince",
+                "Antoine de Saint-Exupéry",
+                "Ceci est le contenu du livre..."
+        );
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        BookPrinter printer = new BookPrinter();
+        BookSaver saver = new BookSaver();
+        BookBusinessLogic business = new BookBusinessLogic();
+
+        System.out.println("=== Début du scénario SRP ===");
+        printer.printToScreen(book);
+        printer.printToHTML(book);
+
+        saver.savetoFile(book);
+        saver.savetoDatabase(book);
+
+        business.emprunter(book, "Alice");
+        business.autreService(book);
+        System.out.println("=== Fin du scénario SRP ===");
     }
 }
