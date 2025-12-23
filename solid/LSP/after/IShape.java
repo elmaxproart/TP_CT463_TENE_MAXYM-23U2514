@@ -1,4 +1,5 @@
 package LSP.after;
 
-public interface Shape {
+public interface IShape {
+    int getArea();
 }
