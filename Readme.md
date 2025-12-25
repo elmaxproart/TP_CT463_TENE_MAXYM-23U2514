@@ -65,7 +65,3 @@ Chaque dossier contient des exemples de code illustrant les principes SOLID avan
 - `avant/` : Contient le code avant l'application du principe
 - `apres/` : Contient le code après l'application du principe
 
-## Auteur
-- **Nom :** TENE
-- **Prénom :** MAXYM
-- **Date :** Décembre 2025
